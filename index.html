@@ -1,528 +1,115 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="stark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <title>Ankit Singh | AI/ML & Systems Engineering Portfolio</title>
-
-  <!-- Prevent flash of wrong theme on initial load -->
-  <script>
-    (function() {
-      try {
-        var saved = localStorage.getItem('portfolio_identity_theme') || 'stark';
-        document.documentElement.setAttribute('data-theme', saved);
-      } catch (e) {}
-    })();
-  </script>
-
-  <!-- Meta Tags for SEO -->
-  <meta name="description" content="Ankit Singh — AI/ML engineering student obsessed with intelligent systems, computer vision, distributed software, and building extraordinary prototypes from first principles.">
-  <meta name="keywords" content="Ankit Singh, AI/ML Engineer, Systems Engineering, Distributed Systems, HEDS, Vortex, PhishingGuard, Computer Vision, FastAPI, PyTorch, Parul University, Portfolio">
-  <meta name="author" content="Ankit Singh">
-  <meta name="robots" content="index, follow">
-  <meta name="language" content="English">
-
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://ankitx0.github.io/Portfolio/">
-  <meta property="og:title" content="Ankit Singh | AI/ML & Systems Engineering Portfolio">
-  <meta property="og:description" content="I want to build the things I once thought were impossible. Explore distributed systems, computer vision, and applied AI.">
-  <meta property="og:image" content="images/jprofile.jpeg">
-  <meta property="og:site_name" content="Ankit Singh Portfolio">
-
-  <!-- Canonical URL -->
-  <link rel="canonical" href="https://ankitx0.github.io/Portfolio/">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-
-  <!-- Structured Data (JSON-LD) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Ankit Singh",
-    "url": "https://ankitx0.github.io/Portfolio/",
-    "sameAs": [
-      "https://github.com/AnkitX0",
-      "https://www.linkedin.com/in/ankit3k/",
-      "https://leetcode.com/u/ankit_3k/"
-    ],
-    "jobTitle": "AI/ML Engineer & Systems Developer",
-    "alumniOf": {
-      "@type": "EducationalOrganization",
-      "name": "Parul University",
-      "location": "Vadodara, Gujarat, India"
-    },
-    "knowsAbout": [
-      "Artificial Intelligence",
-      "Machine Learning",
-      "Distributed Systems",
-      "Computer Vision",
-      "Python",
-      "FastAPI",
-      "Java",
-      "PostgreSQL"
-    ],
-    "email": "mailto:ankitsingh10a@gmail.com",
-    "image": "images/jprofile.jpeg"
-  }
-  </script>
-
-  <!-- Preconnect & Stylesheets -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ankit Singh | Backend and AI/ML student</title>
+<meta name="description" content="Third-year B.Tech CSE (AI &amp; ML) student building backend systems, machine learning apps and automation tools. 615 LeetCode problems solved.">
+<meta name="theme-color" content="#FFFBF5">
+<link rel="canonical" href="https://ankitx0.github.io/Portfolio/">
+<link rel="icon" href="favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ankitx0.github.io/Portfolio/">
+<meta property="og:title" content="Ankit Singh | Backend and AI/ML student">
+<meta property="og:description" content="Third-year B.Tech CSE (AI &amp; ML) student building backend systems, machine learning apps and automation tools. 615 LeetCode problems solved.">
+<meta property="og:image" content="https://ankitx0.github.io/Portfolio/images/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+(function(){var t;try{t=localStorage.getItem('theme')||{stark:'dark',wayne:'dark'}[localStorage.getItem('portfolio_identity_theme')]}catch(e){}
+if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.documentElement.dataset.theme=t;document.documentElement.classList.add('js')})();
+</script>
+<link rel="stylesheet" href="css/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Ankit Singh", "url": "https://ankitx0.github.io/Portfolio/", "image": "https://ankitx0.github.io/Portfolio/images/ankit.webp", "email": "mailto:ankitsingh10a@gmail.com", "sameAs": ["https://github.com/AnkitX0", "https://www.linkedin.com/in/ankit3k/", "https://leetcode.com/u/ankit_3k/"], "affiliation": {"@type": "CollegeOrUniversity", "name": "Parul University"}, "knowsAbout": ["Backend engineering", "Machine learning", "Python", "Java", "FastAPI", "PostgreSQL"]}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="#main">Ankit Singh</a>
+<nav id="nav" aria-label="Main"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#problem-solving">Problem solving</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<button type="button" id="theme" class="btn">Batman mode</button>
+<button type="button" id="menu" class="btn" aria-expanded="false" aria-controls="nav">Menu</button>
+</div></header>
+<main id="main" class="wrap">
 
-  <!-- Cinematic Workshop Boot Sequence (Iron Man Inspired, Skippable, Session-Cached) -->
-  <div id="workshop-boot-screen" class="workshop-boot-screen" aria-hidden="true">
-    <div class="boot-reactor-container">
-      <div class="boot-reactor-ring outer"></div>
-      <div class="boot-reactor-ring inner"></div>
-      <div class="boot-reactor-core">
-        <i class="fas fa-atom"></i>
-      </div>
-    </div>
-    <div class="boot-telemetry">
-      <div class="boot-sys-label">[ SYSTEM DIAGNOSTICS: STARK WORKSHOP ONLINE ]</div>
-      <div class="boot-scan-line"></div>
-      <h2 class="boot-name">ANKIT SINGH</h2>
-      <div class="boot-role">AI/ML ENGINEER IN THE MAKING</div>
-      <div class="boot-status-pill"><span class="pulse-dot"></span> 550+ LEETCODE SOLVED // ALL SYSTEMS NOMINAL</div>
-    </div>
-    <button id="skip-boot-btn" class="skip-boot-btn" aria-label="Skip initialization sequence">
-      <span>SKIP BOOT</span> <kbd>ESC</kbd>
-    </button>
-  </div>
+<section class="hero" aria-labelledby="name">
+<img class="avatar" src="images/ankit.webp" width="200" height="200" alt="Photo of Ankit Singh">
+<div>
+<h1 id="name">Ankit Singh</h1>
+<p class="lead">Third-year B.Tech CSE (AI &amp; ML) student who builds backend systems, machine learning apps and automation tools.</p>
+<p class="muted">Open to remote, on-site or hybrid work</p>
+<div class="cta"><a class="btn primary" href="https://drive.google.com/file/d/1tW_c47UiU-iOrW0963Ve9JfuWRc8z1vk/view?usp=sharing" target="_blank" rel="noopener noreferrer">View resume</a><a class="btn" href="#projects">See projects</a><a class="btn" href="#contact">Contact</a></div>
+<div class="social"><a class="textlink" href="https://github.com/AnkitX0" target="_blank" rel="noopener noreferrer">GitHub</a><a class="textlink" href="https://www.linkedin.com/in/ankit3k/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="textlink" href="https://leetcode.com/u/ankit_3k/" target="_blank" rel="noopener noreferrer">LeetCode</a></div>
+</div></section>
 
-  <!-- Mobile Hamburger Navigation Toggle -->
-  <button class="menu-toggle animated-btn" aria-label="Toggle navigation menu" tabindex="0">
-    <div></div>
-    <div></div>
-    <div></div>
-  </button>
+<ul class="facts" aria-label="Quick facts">
+<li class="card"><strong>615</strong><span>LeetCode problems</span></li>
+<li class="card"><strong>1,540</strong><span>Contest rating</span></li>
+<li class="card"><strong>2024–2028</strong><span>Parul University</span></li>
+<li class="card"><strong>Vadodara</strong><span>India</span></li>
+</ul>
 
-  <!-- Fixed Left Sidebar Navigation -->
-  <aside class="sidebar" role="navigation" id="sidebar-nav">
-    <div class="profile">
-      <div class="sidebar-avatar-ring">
-        <div class="sidebar-avatar-halo" aria-hidden="true"></div>
-        <img src="images/jprofile.jpeg" alt="Ankit Singh - AI/ML Engineer in the Making" loading="lazy">
-      </div>
-      <h2>Ankit Singh</h2>
-      <p class="sidebar-role-label">AI/ML & Systems Engineering • 2024–28</p>
-      <div class="social-links" id="sidebar-social-links">
-        <a href="https://github.com/AnkitX0" target="_blank" rel="noopener noreferrer" aria-label="Ankit Singh's GitHub Profile"><i class="fab fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/ankit3k/" target="_blank" rel="noopener noreferrer" aria-label="Ankit Singh's LinkedIn Profile"><i class="fab fa-linkedin"></i></a>
-        <a href="https://leetcode.com/u/ankit_3k/" target="_blank" rel="noopener noreferrer" aria-label="Ankit Singh's LeetCode Profile"><i class="fas fa-code"></i></a>
-        <a href="mailto:ankitsingh10a@gmail.com" aria-label="Email Ankit Singh"><i class="fas fa-envelope"></i></a>
-      </div>
-    </div>
+<section id="projects"><h2>Featured projects</h2><div class="grid"><article class="card project">
+<img src="images/heds.webp" width="1200" height="670" loading="lazy" decoding="async" alt="Diagram: a laptop sends a file to a cloud queue, and a shop agent sends it to a printer">
+<div class="pad">
+<h3>HEDS: campus print system</h3><p class="muted">In development since June 2026</p>
+<h4>In plain words</h4>
+<p><strong>Problem:</strong> Print shops take files over WhatsApp or USB and set up every job by hand.</p><p><strong>What I built:</strong> Students scan a QR code, upload files, pay and collect their prints.</p><p><strong>Why it matters:</strong> It is designed so a job is not handed to two printers, and so it survives a crash or a lost network.</p>
+<details><summary>Technical details</summary><ul class="chips"><li>Next.js</li><li>FastAPI</li><li>PostgreSQL</li><li>SQLite</li><li>Python</li><li>CUPS/IPP</li></ul><ul class="list"><li>A Next.js student app and shop dashboard talk to a FastAPI backend.</li><li>The job queue is in PostgreSQL. <code>FOR UPDATE SKIP LOCKED</code> lets each worker skip rows another worker is already taking.</li><li>A lease is a time limit on a claimed job. An expired lease makes the job eligible again.</li><li>A state machine allows only listed order changes. Idempotency keys stop a repeated request from acting twice.</li><li>A Python program in the shop (the edge agent) only makes outgoing connections and keeps its own SQLite queue.</li><li>Printer adapters for CUPS/IPP and a mock printer. 59 test functions.</li></ul><p class="note"><strong>Status:</strong> payments run in mock mode by default and Razorpay is optional. Tests on physical printers and a production TLS (secure connection) setup are pending.</p></details>
+<div class="links"><a class="btn" href="https://github.com/AnkitX0/HEDS-Hybrid-Edge-Distributed-Print-System" target="_blank" rel="noopener noreferrer" aria-label="Code on GitHub: HEDS">Code on GitHub</a></div>
+</div></article><article class="card project">
+<img src="images/interview.webp" width="1200" height="670" loading="lazy" decoding="async" alt="Diagram: resume, live interview, speech analysis, answer quality and a performance report">
+<div class="pad">
+<h3>AI Interview Intelligence Platform</h3><p class="muted">In development, 2026</p>
+<h4>In plain words</h4>
+<p><strong>Problem:</strong> Candidates practise from fixed question lists and get little feedback.</p><p><strong>What I built:</strong> It reads your resume, asks interview questions about it, scores your answers and shows your progress over time.</p><p><strong>Why it matters:</strong> Practice is tied to what you actually claim on your resume.</p>
+<details><summary>Technical details</summary><ul class="chips"><li>React 19</li><li>Vite</li><li>FastAPI</li><li>PostgreSQL</li><li>SQLite</li><li>MediaPipe</li><li>Google Gemini</li></ul><ul class="list"><li>Reads PDF and DOCX resumes. Question bank of 735 questions, with follow-ups that adapt to your answers.</li><li>Rubric scoring (a fixed checklist). Speech is transcribed with Google Gemini and the browser.</li><li>Eye contact and blinks are tracked in the browser with MediaPipe. This is not emotion detection.</li><li>SQLAlchemy and Alembic; SQLite locally, PostgreSQL in production.</li><li>Argon2 password hashing, HTTP-only cookies, rate limits, data export and account deletion. 228 test functions.</li></ul></details>
+<div class="links"><a class="btn primary" href="https://interview-system-orpin.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Live app: AI Interview platform">Live app</a><a class="btn" href="https://github.com/AnkitX0/Interview_System" target="_blank" rel="noopener noreferrer" aria-label="Code on GitHub: AI Interview platform">Code on GitHub</a><p class="muted small">The first load may take up to 45 seconds.</p></div>
+</div></article><article class="card project">
+<img src="images/phishingguard.webp" width="1200" height="670" loading="lazy" decoding="async" alt="Diagram: a web address is turned into features and classified as legitimate or suspicious">
+<div class="pad">
+<h3>PhishingGuard</h3><p class="muted">August 2026, with Anmol Kumar Mishra</p>
+<h4>In plain words</h4>
+<p><strong>Problem:</strong> People who are not technical can find it hard to spot a dangerous link.</p><p><strong>What I built:</strong> A Chrome extension that warns you about risky links and explains why.</p><p><strong>Why it matters:</strong> The warning comes with reasons and guidance, not only a yes or no.</p>
+<details><summary>Technical details</summary><ul class="chips"><li>Chrome Manifest V3</li><li>FastAPI</li><li>scikit-learn</li><li>Random Forest</li><li>XGBoost</li></ul><ul class="list"><li>The extension sends the page address to a FastAPI service, which builds 30 features (measurable clues).</li><li>Random Forest, compared with SVM and XGBoost. K-Means and DBSCAN used to explore patterns.</li></ul><table><caption>Random Forest test results</caption><thead><tr><th scope="col">Test</th><th scope="col">Accuracy</th><th scope="col">False alarms*</th></tr></thead>
+<tbody><tr><th scope="row">Held-out data</th><td>96.92%</td><td>2.35%</td></tr><tr><th scope="row">Repeats removed (5,849 rows)</th><td>94.96%</td><td>3.90%</td></tr></tbody></table>
+<p class="small muted">*False positive rate: safe links wrongly flagged. Held-out F1 score (balance of precision and recall): 96.50%.</p>
+<p class="note"><strong>Limits:</strong> some features cannot be computed live, so real-world accuracy is unmeasured. The target of under 0.5% false positives was not met.</p></details>
+<div class="links"><a class="btn" href="https://github.com/AnkitX0/PhishingExtensiom" target="_blank" rel="noopener noreferrer" aria-label="Code on GitHub: PhishingGuard">Code on GitHub</a></div>
+</div></article></div>
+<details class="more"><summary>Other projects (6)</summary><div class="grid"><article class="card pad"><h3>Sign language translator</h3><p class="muted">Team hackathon project</p><p>Turns American Sign Language gestures into text and speech using MediaPipe hand points (126 features) and a PyTorch network. My part: dataset creation, training, live inference and sign capture scripts.</p><div class="links"><a class="btn" href="https://github.com/RaghavXE/HandGesture" target="_blank" rel="noopener noreferrer" aria-label="Code on GitHub: Sign language translator">Code on GitHub</a></div></article><article class="card pad"><h3>Face recognition attendance</h3><p class="muted">Parul University, Jan–Jul 2025</p><p>I led image preprocessing, face encoding and MySQL integration. No public code.</p></article><article class="card pad"><h3>Agri-Trust</h3><p class="muted">Team VORTEX, Nov 2025</p><p>A browser-only prototype connecting farmers and buyers. Escrow (held payment), delivery proof and disputes are simulated.</p><div class="links"><a class="btn" href="https://ankitx0.github.io/AgriTrust/" target="_blank" rel="noopener noreferrer" aria-label="Demo: Agri-Trust">Demo</a><a class="btn" href="https://github.com/AnkitX0/AgriTrust" target="_blank" rel="noopener noreferrer" aria-label="Code on GitHub: Agri-Trust">Code on GitHub</a></div></article><article class="card pad"><h3>Expense Tracker</h3><p class="muted">Web app</p><p>A browser app for tracking expenses.</p><div class="links"><a class="btn" href="https://github.com/AnkitX0/Expense_Tracker" target="_blank" rel="noopener noreferrer" aria-label="Code on GitHub: Expense Tracker">Code on GitHub</a></div></article><article class="card pad"><h3>City Watch</h3><p class="muted">Front-end concept</p><p>A concept for reporting and monitoring city incidents.</p><div class="links"><a class="btn" href="https://github.com/AnkitX0/CityWatch" target="_blank" rel="noopener noreferrer" aria-label="Code on GitHub: City Watch">Code on GitHub</a></div></article><article class="card pad"><h3>Java desktop apps</h3><p class="muted">March 2025</p><p>Four apps with graphical screens and MySQL storage: school records, library books and users, ticket booking, and vehicle trip logging with webcam capture.</p><div class="links"><a class="btn" href="https://github.com/AnkitX0/Java-SchoolManagmentSystem" target="_blank" rel="noopener noreferrer">School</a><a class="btn" href="https://github.com/AnkitX0/java-LibraryManagmentSystem" target="_blank" rel="noopener noreferrer">Library</a><a class="btn" href="https://github.com/AnkitX0/Java-TicketBooking" target="_blank" rel="noopener noreferrer">Tickets</a><a class="btn" href="https://github.com/AnkitX0/Java-VehicleRegistration" target="_blank" rel="noopener noreferrer">Vehicle log</a></div></article></div></details></section>
 
-    <!-- Quick Command Palette Trigger (High-Contrast & Accessible) -->
-    <button class="cmd-palette-trigger-btn" id="cmd-palette-trigger" title="Open Command HUD (Ctrl+K)">
-      <i class="fas fa-terminal" aria-hidden="true"></i>
-      <span>COMMAND HUD</span>
-      <kbd>⌘K</kbd>
-    </button>
+<section id="skills"><h2>Skills</h2><div class="card pad skills"><h3>Languages</h3><ul class="chips"><li>Python</li><li>Java</li><li>TypeScript</li><li>JavaScript</li><li>SQL</li><li>HTML</li><li>CSS</li><li>C</li></ul><h3>Backend</h3><ul class="chips"><li>FastAPI</li><li>REST APIs</li><li>SQLAlchemy</li><li>Alembic</li><li>Server-sent events</li></ul><h3>Data</h3><ul class="chips"><li>PostgreSQL</li><li>SQLite</li><li>MySQL</li></ul><h3>Frontend</h3><ul class="chips"><li>React</li><li>Next.js</li><li>Vite</li><li>Tailwind CSS</li></ul><h3>Machine learning and vision</h3><ul class="chips"><li>scikit-learn</li><li>XGBoost</li><li>PyTorch</li><li>pandas</li><li>MediaPipe</li><li>OpenCV</li></ul><h3>Tools</h3><ul class="chips"><li>Git</li><li>Linux</li><li>Docker</li><li>pytest</li><li>CUPS/IPP</li><li>Chrome extensions</li></ul></div></section>
 
-    <nav aria-label="Main Navigation">
-      <ul>
-        <li><a href="#hero" class="active" aria-current="page"><i class="fas fa-home" aria-hidden="true"></i> Home</a></li>
-        <li><a href="#about"><i class="fas fa-user" aria-hidden="true"></i> About Me</a></li>
-        <li><a href="#projects"><i class="fas fa-project-diagram" aria-hidden="true"></i> Featured Projects</a></li>
-        <li><a href="#skills"><i class="fas fa-microchip" aria-hidden="true"></i> Skills Matrix</a></li>
-        <li><a href="#dsa"><i class="fas fa-code" aria-hidden="true"></i> DSA & Problem Solving</a></li>
-        <li><a href="#origin-story"><i class="fas fa-atom" aria-hidden="true"></i> Origin Story</a></li>
-        <li><a href="#inspirations"><i class="fas fa-shield-halved" aria-hidden="true"></i> Inspirations</a></li>
-        <li><a href="#achievements"><i class="fas fa-trophy" aria-hidden="true"></i> Achievements</a></li>
-        <li><a href="#resume"><i class="fas fa-file-alt" aria-hidden="true"></i> Resume</a></li>
-        <li><a href="#contact"><i class="fas fa-envelope" aria-hidden="true"></i> Contact</a></li>
-      </ul>
-    </nav>
+<section id="experience"><h2>Experience</h2><div class="grid">
+<article class="card pad"><h3>AI/ML Project Contributor</h3><p class="muted">Parul University · Jan–Jul 2025 · On-site</p><p>Contributed to a face recognition attendance system used at the university.</p></article>
+<article class="card pad"><h3>Frontend Developer, freelance</h3><p class="muted">Jun 2022 – Jun 2023 · Remote</p><p>Built and deployed an educational website for a chemistry teacher, with chapter notes and lecture videos.</p></article>
+</div></section>
 
-    <!-- Dual-Identity Theme Switcher (Stark Mode vs. Wayne Mode) -->
-    <div class="theme-identity-switcher" role="group" aria-label="Identity Theme Switcher">
-      <button type="button" class="theme-btn active" id="theme-btn-stark" data-theme="stark" aria-pressed="true" title="Switch to Stark Mode: The Inventor">
-        <i class="fas fa-atom" aria-hidden="true"></i>
-        <span>STARK</span>
-      </button>
-      <button type="button" class="theme-btn" id="theme-btn-wayne" data-theme="wayne" aria-pressed="false" title="Switch to Wayne Mode: The Strategist">
-        <i class="fas fa-shield-halved" aria-hidden="true"></i>
-        <span>WAYNE</span>
-      </button>
-    </div>
-  </aside>
+<section id="education"><h2>Education</h2>
+<article class="card pad"><h3>B.Tech, Computer Science and Engineering (AI &amp; ML)</h3><p class="muted">Parul University · Jul 2024 – Jun 2028</p><p>Selected among the Top 100 students for the AIML Industrial-Level Program.</p></article></section>
 
-  <!-- Main Content Area -->
-  <main class="main-content" id="main-content">
+<section id="problem-solving"><h2>Problem solving</h2><div class="card pad">
+<p><strong>615 problems solved</strong> on LeetCode, a site for coding puzzles: 255 easy, 321 medium, 39 hard.</p>
+<p>Contest rating 1,540 over 14 contests (top 35%). Longest streak: 48 days. Mostly in Java.</p>
+<p class="muted small">As of Dec 2026</p><a class="btn" href="https://leetcode.com/u/ankit_3k/" target="_blank" rel="noopener noreferrer">Check my LeetCode profile</a></div></section>
 
-    <!-- 1. Hero Section: Compact, Cinematic, Prioritized -->
-    <section class="hero" id="hero">
-      <div class="hero-particles" id="particles-js" aria-hidden="true"></div>
-      <div class="hero-container">
-        <div class="hero-text">
-          <div class="hero-hud-telemetry">
-            <span class="hud-tag" id="hud-tag-status"><i class="fas fa-circle-dot"></i> SYSTEM ONLINE</span>
-            <span class="hud-tag"><i class="fas fa-microchip"></i> AI/ML CORE</span>
-            <span class="hud-tag" id="hud-tag-identity"><i class="fas fa-atom"></i> STARK MODE</span>
-          </div>
-          <span class="hero-badge" id="hero-role-tag">AI/ML · SOFTWARE ENGINEERING · SYSTEMS</span>
-          <h1>Hi, I'm <span>Ankit Singh</span></h1>
-          <div class="hero-tagline" id="hero-headline">"I want to build the things I once thought were impossible."</div>
-          <p class="hero-summary" id="hero-subtext">
-            I'm an AI/ML student who enjoys turning ambitious ideas into working systems, from computer vision and intelligent applications to distributed software architecture.
-          </p>
-          <div class="hero-cta">
-            <a href="#projects" class="btn"><i class="fas fa-layer-group"></i> Explore My Projects</a>
-            <a href="#about" class="btn btn-secondary"><i class="fas fa-user"></i> About Me</a>
-            <a href="https://drive.google.com/file/d/1tW_c47UiU-iOrW0963Ve9JfuWRc8z1vk/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-secondary"><i class="fas fa-file-alt"></i> View Resume</a>
-          </div>
-          
-          <!-- Compact Quick Engineering Stats Bar -->
-          <div class="hero-quick-stats-strip">
-            <a href="https://leetcode.com/u/ankit_3k/" target="_blank" rel="noopener noreferrer" class="quick-stat-chip" title="Verify LeetCode Profile">
-              <i class="fas fa-code"></i>
-              <strong>550+</strong> LeetCode Problems
-            </a>
-            <a href="https://leetcode.com/u/ankit_3k/" target="_blank" rel="noopener noreferrer" class="quick-stat-chip" title="Contest Performance">
-              <i class="fas fa-chart-line"></i>
-              <strong>1470</strong> LeetCode Rating
-            </a>
-            <a href="#projects" class="quick-stat-chip" title="Explore Architecture Prototypes">
-              <i class="fas fa-network-wired"></i>
-              <strong>6+</strong> Systems Architected
-            </a>
-          </div>
+<section id="certifications"><h2>Certifications and activities</h2>
+<details class="card pad"><summary>Certifications (9)</summary><ul class="list"><li>AWS Academy Graduate: Data Engineering, Mar 2026</li><li>AWS Academy Graduate: Cloud Foundations, Feb 2026</li><li>IT Specialist: JavaScript (Certiport), Apr 2025</li><li>IT Specialist: HTML and CSS (Certiport), Mar 2025</li><li>Web Development Workshop (Projections tech fest), Feb 2025</li><li>Generative AI (Projections tech fest), Feb 2025</li><li>Software Engineer Certificate (HackerRank), Sep 2024 <a class="textlink" href="https://drive.google.com/file/d/1gkoUk6QE1hmeon-0GwP7-ToBEtHL6H5M/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="View certificate: Software Engineer Certificate (HackerRank)">View certificate</a></li><li>Diploma in Java Core (NexGen), Dec 2023 <a class="textlink" href="https://drive.google.com/file/d/1JLunCq1MWRyU9ttmpwMrMQHKpGC-8DQY/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="View certificate: Diploma in Java Core (NexGen)">View certificate</a></li><li>Certification in Python (Baghel Computer Center), Aug 2022 <a class="textlink" href="https://drive.google.com/file/d/1xdsM1nGG-9C2OdMuK-KQnvTyqsoitkTd/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="View certificate: Certification in Python (Baghel Computer Center)">View certificate</a></li></ul></details>
+<details class="card pad"><summary>Activities</summary><ul class="list"><li>Rajkot Hackathon</li><li>Smriti Inter-College Competition</li><li>Intelify 5.0</li><li>AITAM Hackathon</li><li>10-day AWS bootcamp run by the college AWS Club</li><li>AICTE Pre-Summit on Agentic AI in health technology, Feb 2026</li><li>House Captain and event volunteer</li><li>Recognised with the team for skit and street play at Dhoom</li></ul></details>
+</section>
 
-          <div class="hero-links">
-            <a href="https://github.com/AnkitX0" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/ankit3k/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-            <a href="https://leetcode.com/u/ankit_3k/" target="_blank" rel="noopener noreferrer" aria-label="LeetCode"><i class="fas fa-code"></i></a>
-            <a href="mailto:ankitsingh10a@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-          </div>
-        </div>
+<section id="about"><h2>About me</h2><p>I got into technology after watching Iron Man in 2016. The idea of understanding how things work and turning an idea into a real system led me to computer science. I am still learning.</p></section>
 
-        <!-- Hero Portrait with Proportional Theme Ring -->
-        <div class="hero-image">
-          <div class="reactor-hud-wrapper">
-            <div class="reactor-ring outer-ring" aria-hidden="true"></div>
-            <div class="reactor-ring core-ring" aria-hidden="true"></div>
-            <div class="reactor-pulse-glow" aria-hidden="true"></div>
-            <img src="images/jprofile.jpeg" alt="Ankit Singh - AI/ML Engineer" loading="eager">
-          </div>
-          <div class="hero-status-pill" id="hero-status-pill">
-            <span class="status-pulse-dot"></span>
-            <span class="status-label" id="hero-status-label">ARC REACTOR ACTIVE // SYSTEM ONLINE</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. About Me: Short, Human, and Memorable with 3 Interactive Highlights -->
-    <section id="about" class="section">
-      <div class="container">
-        <h2 class="section-title">About Me</h2>
-        <div class="underline" aria-hidden="true"></div>
-        <p class="section-description">Curious enough to imagine it. Stubborn enough to build it.</p>
-
-        <div class="about-narrative" id="about-narrative-container">
-          <!-- Populated dynamically from profileData.about -->
-        </div>
-
-        <div class="about-content">
-          <div class="about-image">
-            <img src="images/jprofile.jpeg" alt="Ankit Singh - AI/ML Engineer in the Making" loading="lazy">
-          </div>
-          <div class="about-details">
-            <h3>Computer Science Undergraduate & Systems Developer</h3>
-            <p class="about-intro">Specializing in AI/ML Applications & Backend Distributed Architecture</p>
-            <div class="about-info-grid" id="about-info-grid">
-              <!-- Populated dynamically from profileData -->
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Featured Projects: Prominent Position for Recruiters -->
-    <section id="projects" class="section">
-      <div class="container">
-        <div class="section-header-hud">
-          <span class="hud-mono-tag">ENGINEERING PORTFOLIO // VERIFIED SYSTEMS</span>
-          <h2 class="section-title">FEATURED PROJECTS</h2>
-          <div class="underline" aria-hidden="true"></div>
-          <p class="section-description">Concrete implementations with production-grade architecture, problem statements, and open-source repositories.</p>
-        </div>
-
-        <!-- Category Filter Pills -->
-        <div class="project-filters" id="project-filters" role="tablist" aria-label="Project Categories">
-          <!-- Rendered dynamically -->
-        </div>
-
-        <!-- Project Cards Grid -->
-        <div class="projects-grid" id="projects-grid">
-          <!-- Rendered dynamically by renderProjects() -->
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Skills Matrix -->
-    <section id="skills" class="section">
-      <div class="container">
-        <h2 class="section-title">Technical Skills Matrix</h2>
-        <div class="underline" aria-hidden="true"></div>
-        <p class="section-description">Structured by domain, reflecting practical implementations and demonstrated architectural knowledge.</p>
-
-        <div id="skills-container">
-          <!-- Grouped category skill cards rendered dynamically by renderSkills() -->
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. DSA and Problem Solving Section -->
-    <section id="dsa" class="section dsa-section">
-      <div class="container">
-        <div class="section-header-hud">
-          <span class="hud-mono-tag">ALGORITHMIC MASTERY // 550+ SOLVED</span>
-          <h2 class="section-title">DSA & COMPETITIVE PROBLEM SOLVING</h2>
-          <div class="underline" aria-hidden="true"></div>
-          <p class="section-description">Rigorous daily problem-solving, contest rating benchmarks, and foundational data structures performance.</p>
-        </div>
-
-        <div class="stats-grid" id="hero-stats-grid">
-          <!-- Rendered dynamically from profileData.stats -->
-        </div>
-
-        <div class="dsa-performance-card">
-          <div class="dsa-card-content">
-            <div class="dsa-profile-badge">
-              <i class="fas fa-code"></i>
-              <div>
-                <h4>LeetCode Contest Profile</h4>
-                <span>Handle: <strong>ankit_3k</strong> • Rating: <strong>1470</strong></span>
-              </div>
-            </div>
-            <p class="dsa-summary">
-              Solved 550+ algorithmic challenges across Dynamic Programming, Graph Traversal, Binary Search, Trees, and Heaps. Applied these exact data structures to architect HEDS row-level locking queues and media analysis pipelines.
-            </p>
-          </div>
-          <div class="dsa-card-actions">
-            <a href="https://leetcode.com/u/ankit_3k/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary-hud">
-              <i class="fas fa-arrow-up-right-from-square"></i> Verify LeetCode Profile
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Compact & Interactive Origin Story: The Journey from 2016 -->
-    <section id="origin-story" class="section origin-story-section">
-      <div class="container">
-        <div class="section-header-hud">
-          <span class="hud-mono-tag">ORIGIN LOG // 2016 TO PRESENT</span>
-          <h2 class="section-title">HOW AN INVENTOR'S WORKSHOP SPARKED CODE.</h2>
-          <div class="underline" aria-hidden="true"></div>
-          <p class="section-description">How watching an engineer build an impossible machine in 2016 sparked an obsession with computer science and building real systems from first principles.</p>
-        </div>
-
-        <div class="origin-timeline-wrapper">
-          <div class="origin-timeline-track" id="origin-timeline-track">
-            <!-- Timeline progression nodes rendered by renderOriginStory() -->
-          </div>
-          <div class="origin-scenes-container" id="origin-scenes-container">
-            <!-- 5 interactive expandable cards rendered by renderOriginStory() -->
-          </div>
-          <div class="origin-closing-statement" id="origin-closing-statement">
-            <!-- Mission box rendered by renderOriginStory() -->
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. Inspirations: The People and Characters That Set The Standard -->
-    <section id="inspirations" class="section inspirations-section">
-      <div class="container">
-        <div class="section-header-hud">
-          <span class="hud-mono-tag">PHILOSOPHIES // HIGHEST STANDARDS</span>
-          <h2 class="section-title">THE PEOPLE AND CHARACTERS THAT SET THE STANDARD.</h2>
-          <div class="underline" aria-hidden="true"></div>
-          <p class="section-description">A curated archive of archetypes and figures combining intelligence, discipline, courage, resilience, and relentless effort to accomplish extraordinary things.</p>
-        </div>
-
-        <div class="inspirations-grid" id="inspirations-grid">
-          <!-- Rendered dynamically by renderInspirations() -->
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. Achievements & Certifications -->
-    <section id="achievements" class="section">
-      <div class="container">
-        <h2 class="section-title">Achievements & Competitions</h2>
-        <div class="underline" aria-hidden="true"></div>
-        <p class="section-description">Hackathon finals, competitive programming events, and technical leadership records.</p>
-
-        <div class="achievements-grid" id="achievements-grid">
-          <!-- Achievement cards rendered dynamically by renderAchievements() -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Certifications Section -->
-    <section id="certifications" class="section">
-      <div class="container">
-        <h2 class="section-title">Certifications & Training</h2>
-        <div class="underline" aria-hidden="true"></div>
-        <p class="section-description">Formal training diplomas, technical certifications, and specialized workshops.</p>
-
-        <div class="certifications-grid" id="certifications-grid">
-          <!-- Flip cards rendered dynamically by renderCertifications() -->
-        </div>
-      </div>
-    </section>
-
-    <!-- 9. Resume Section (Updated Verified Link) -->
-    <section id="resume" class="section">
-      <div class="container">
-        <h2 class="section-title">Resume & Academic Background</h2>
-        <div class="underline" aria-hidden="true"></div>
-        <p class="section-description">Academic progression, engineering implementations, and verified credentials.</p>
-
-        <div class="resume-content" id="resume-timeline">
-          <!-- Rendered dynamically by renderResume() -->
-        </div>
-
-        <div class="resume-download-cta">
-          <a href="https://drive.google.com/file/d/1tW_c47UiU-iOrW0963Ve9JfuWRc8z1vk/view?usp=sharing" class="btn download-resume" target="_blank" rel="noopener noreferrer">
-            <i class="fas fa-file-pdf" aria-hidden="true"></i> Download Latest Resume (PDF)
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10. Contact Section -->
-    <section id="contact" class="section">
-      <div class="container">
-        <h2 class="section-title">Get in Touch</h2>
-        <div class="underline" aria-hidden="true"></div>
-        <p class="section-description">Available for software engineering internships, AI/ML projects, and technical collaborations.</p>
-
-        <div class="contact-content">
-          <div class="contact-left">
-            <h3>Send a Message</h3>
-            <form class="contact-form" id="contactForm" aria-label="Contact form">
-              <div class="form-group">
-                <label for="name">Your Name</label>
-                <input type="text" id="name" placeholder="Alex Mercer" required>
-              </div>
-              <div class="form-group">
-                <label for="email">Your Email</label>
-                <input type="email" id="email" placeholder="name@example.com" required>
-              </div>
-              <div class="form-group">
-                <label for="subject">Subject</label>
-                <input type="text" id="subject" placeholder="Project Collaboration / Internship Opportunity" required>
-              </div>
-              <div class="form-group">
-                <label for="message">Message</label>
-                <textarea id="message" placeholder="Hi Ankit, I reviewed your work on HEDS and would like to discuss..." required></textarea>
-              </div>
-              <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Send Message</button>
-            </form>
-          </div>
-
-          <div class="contact-right">
-            <h3>Contact Information</h3>
-            <div class="contact-item">
-              <i class="fas fa-envelope" aria-hidden="true"></i>
-              <div>
-                <strong>Email</strong>
-                <p><a href="mailto:ankitsingh10a@gmail.com">ankitsingh10a@gmail.com</a></p>
-              </div>
-            </div>
-            <div class="contact-item">
-              <i class="fab fa-linkedin" aria-hidden="true"></i>
-              <div>
-                <strong>LinkedIn</strong>
-                <p><a href="https://www.linkedin.com/in/ankit3k/" target="_blank" rel="noopener noreferrer">linkedin.com/in/ankit3k</a></p>
-              </div>
-            </div>
-            <div class="contact-item">
-              <i class="fab fa-github" aria-hidden="true"></i>
-              <div>
-                <strong>GitHub</strong>
-                <p><a href="https://github.com/AnkitX0" target="_blank" rel="noopener noreferrer">github.com/AnkitX0</a></p>
-              </div>
-            </div>
-            <div class="contact-item">
-              <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-              <div>
-                <strong>Location</strong>
-                <p>Vadodara, Gujarat, India</p>
-              </div>
-            </div>
-            <div class="contact-map">
-              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14738.463922917885!2d73.15997992194363!3d22.30715818193439!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395fc8aa7675c8df%3A0x8b9e4e0c8d3dfe86!2sVadodara%2C%20Gujarat%2C%20India!5e0!3m2!1sen!2sin!4v1649142899380!5m2!1sen!2sin" allowfullscreen loading="lazy" title="Map showing Vadodara, Gujarat, India"></iframe>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-      <p>© 2026 Ankit Singh. Crafted with clean architecture & modern web design.</p>
-      <div class="footer-links">
-        <a href="https://github.com/AnkitX0" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/ankit3k/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-        <a href="https://leetcode.com/u/ankit_3k/" target="_blank" rel="noopener noreferrer" aria-label="LeetCode"><i class="fas fa-code"></i></a>
-        <a href="mailto:ankitsingh10a@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-      </div>
-    </footer>
-  </main>
-
-  <!-- Project Detail Modal Dialog (Accessible) -->
-  <div class="modal-overlay" id="project-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
-    <div class="modal-dialog" id="project-modal">
-      <div class="modal-header">
-        <h3 id="modal-project-title">Project Details</h3>
-        <button class="modal-close-btn" id="modal-close-btn" aria-label="Close project modal">&times;</button>
-      </div>
-      <div class="modal-body" id="modal-project-body">
-        <!-- Injected dynamically by openProjectModal() -->
-      </div>
-      <div class="modal-footer" id="modal-project-footer">
-        <!-- Injected dynamically -->
-      </div>
-    </div>
-  </div>
-
-  <!-- Back to Top Button -->
-  <button class="back-to-top" aria-label="Back to top of page"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
-
-  <!-- External Script: Particles.js -->
-  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
-
-  <!-- Data Modules -->
-  <script src="data/profile.js"></script>
-  <script src="data/story.js"></script>
-  <script src="data/inspirations.js"></script>
-  <script src="data/projects.js"></script>
-  <script src="data/skills.js"></script>
-  <script src="data/certifications.js"></script>
-  <script src="data/achievements.js"></script>
-  <script src="data/resume.js"></script>
-
-  <!-- Rendering & Chatbot Engines -->
-  <script src="js/render.js"></script>
-  <script src="js/chatbot.js"></script>
-
-  <!-- Main Application Coordinator -->
-  <script src="js/main.js"></script>
+<section id="contact"><h2>Contact</h2><div class="card pad">
+<p class="email">ankitsingh10a@gmail.com</p>
+<div class="links"><a class="btn primary" href="mailto:ankitsingh10a@gmail.com">Email me</a><button type="button" class="btn" id="copy">Copy email</button></div>
+<p id="status" role="status" class="muted small"></p>
+<div class="social"><a class="textlink" href="https://github.com/AnkitX0" target="_blank" rel="noopener noreferrer">GitHub</a><a class="textlink" href="https://www.linkedin.com/in/ankit3k/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="textlink" href="https://leetcode.com/u/ankit_3k/" target="_blank" rel="noopener noreferrer">LeetCode</a></div></div></section>
+</main>
+<footer class="wrap muted">© 2026 Ankit Singh</footer>
+<script src="js/main.js" defer></script>
 </body>
 </html>
