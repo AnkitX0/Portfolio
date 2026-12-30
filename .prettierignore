@@ -1,0 +1,7 @@
+dist
+node_modules
+screenshots
+qa-results
+package-lock.json
+docs/ORIGINAL_BRIEF.txt
+docs/MASTER_PROMPT.md

@@ -1,0 +1,180 @@
+Claude Code build brief: Two Worlds portfolio
+For Ankit Singh · 30 December 2026
+How to use this (for Ankit, not part of the brief)
+1.  Make a new branch in your Portfolio repo, so the live site stays safe.
+2.  Download this doc as a PDF or Markdown file and save it in the repo as docs/BRIEF. Add your photo and resume PDF. Add your career profile only after deleting its private notes and phone number.
+3.  Start Claude Code in the repo, switch to plan mode (Shift+Tab), and paste the kickoff prompt.
+4.  Approve the plan, then run one phase at a time. Look at each phase in your own browser before the next.
+Kickoff prompt
+Read docs/BRIEF fully. It is the source of truth for this project.
+You are the lead creative developer. I want an award-quality, fully
+realistic, cinematic portfolio, not a template.
+
+Do not write code yet. First:
+1. Inspect this repo and tell me what you will keep or replace.
+2. Check current docs for the libraries in section 8, confirm they work
+   together, and pin exact versions that are at least two weeks old.
+3. Give me a phase-by-phase plan, the main technical risks, and any
+   question whose answer would change the build.
+
+Wait for my approval. After that, build one phase at a time. After each
+phase run the build, open the site in a headless browser, take screenshots
+at desktop and phone sizes, compare them with the brief, fix what differs,
+and show me the screenshots. Never invent facts about me.
+Everything below is the brief.
+1. Mission
+Build a scroll-driven 3D portfolio. Two worlds drift together in deep space, collide, and their wreckage forms one new planet. Each region of that planet holds part of Ankit’s portfolio. The mouse wheel controls the collision and the formation, forwards and backwards.
+Three audiences, in this order of priority:
+1.  Recruiters (backend, distributed systems, databases, fintech infrastructure): reach projects and resume in one click.
+2.  Freelance clients: see that he can deliver a complete site alone.
+3.  Everyone else: enjoy a memorable cinematic experience worth sharing.
+Theme: doomsday. The premise of colliding worlds forming a patchwork planet is inspired by comic multiverse stories such as Secret Wars. Every character, name, symbol, texture and line of text must be original. No Marvel characters, logos or artwork.
+2. Art direction
+Fully realistic and cinematic, like a space film. No cel shading, ink outlines, halftone or comic fonts.
+Element	Direction
+Sky	Near-black, never flat. Thousands of stars in varied size and color temperature, faint nebula dust, one Milky Way style band
+Distant galaxies	Three, each different: a large tilted spiral, a small edge-on disc, a faint elliptical glow. Very slow rotation and parallax so they feel light-years away
+World A: “Kernel”	Cold blue ocean world with city lights on the night side. Stands for systems and backend
+World B: “Ember”	Rust and amber world with storm clouds and lava cracks. Stands for AI and experiments
+Ruinworld	Six visibly different land masses fused together, glowing seams, thin atmosphere, moving clouds
+Light	One hard sun, soft rim light on atmospheres, ACES tone mapping, restrained bloom, faint film grain
+Interface	Thin lines, generous space, glass panels only where text needs contrast
+Color	Void #05060A, bone #EDE8DF, doom red #E5484D, plasma teal #37D6C5, ember #FF8A3D
+Type	Space Grotesk for titles, Inter for reading, JetBrains Mono for data labels
+3. The journey
+ SCROLL 0%         12%          30%        40%          58%           90%     100%
+  |   COVER   |  INCURSION  |  IMPACT  |  FORGING  |   EXPLORE   |  FINALE  |
+
+  [name]        (A)->  <-(B)     \ | /       . : .        _.---._       .
+  o      o         (A)(B)      -- * --     .: (  ) :.    /REGIONS\     /|\
+                                 / | \       ' : '       \_______/    beacon
+Scene	Scroll	On screen	Motion
+Cover	0–12%	“ISSUE 01 · ANKIT SINGH”, role line, two small worlds far apart	Magazine-cover title reveal, slow camera drift
+Incursion	12–30%	“Two worlds. One sky.”	Worlds approach, tides of dust stretch between them, sky tints red
+Impact	30–40%	“INCURSION”	Contact point glows white-hot, shockwave ring, crust cracks, shards fly past the camera
+Forging	40–58%	“From the wreckage.”	Debris spirals, locks into six regions, molten seams cool, atmosphere appears
+Explore	58–90%	One region name and line at a time	Planet turns so each region faces the camera
+Finale	90–100%	“To be continued... with you?”	Camera pulls back, galaxies visible, contact beacon fires
+Rules for scroll control
+• Everything in the collision is a pure function of one value, progress (0 to 1). Scrolling up rewinds it exactly.
+• No physics engine and no unseeded randomness. Bake shard paths when the page loads.
+• Smooth progress lightly so wheel steps don’t jerk. Never hijack or lock the scroll.
+• Clouds, stars and drones keep moving on a clock while the visitor is still.
+• A visible “Skip to portfolio” button is there from the first frame.
+4. Interaction
+             +-------------+   click region    +--------------+
+  scroll --> |  ORBIT VIEW | ----------------> |  DIVE CAMERA |
+             |  drag, hover| <---------------- |  + PANEL     |
+             +-------------+   Esc / close     +--------------+
+                    |
+                    +--> corner menu: any section, resume, Skip
+• Mouse move: gentle camera parallax; stars near the cursor brighten.
+• Drag: spin Ruinworld, with inertia.
+• Hover: the region lifts slightly, its seams glow, a label appears.
+• Click: camera flies to the surface and a readable HTML panel slides in. Closing returns to the same view and scroll position.
+• Keyboard and touch: every region is a real focusable button; swipe works on phones.
+• Deep links: #projects, #skills and so on open that panel directly.
+5. Regions and content
+                  [1 CITADEL: About]
+       [6 BEACON: Contact]      [2 FORGE: Projects]
+                      (RUINWORLD)
+       [5 FRONTIER: Now]        [3 ARSENAL: Skills]
+                  [4 ARCHIVE: Journey]
+Put all content in one typed file, src/content.ts, so it can be edited without touching 3D code.
+Citadel: About
+Ankit Singh. Third-year B.Tech CSE (AI & ML) student at Parul University, Vadodara (July 2024 to June 2028). Builds backend systems, machine learning applications and automation tools. Open to remote, on-site or hybrid work.
+Forge: Projects
+Show the first three large, the rest as a compact list. Each large card has: problem, what was built, one design decision, status, code link.
+• HEDS, Hybrid Edge Distributed Print System. Campus print orders from a QR storefront to shop printers. Next.js, FastAPI, PostgreSQL, Python edge agent with SQLite. Claims jobs with FOR UPDATE SKIP LOCKED, recovers with leases, 59 test functions. In development; payments run in mock mode by default. Repo: github.com/AnkitX0/HEDS-Hybrid-Edge-Distributed-Print-System
+• AI Interview Intelligence Platform. Mock interviews built from a resume, with scoring and progress tracking. React, FastAPI, SQLAlchemy, MediaPipe. 735 questions, 228 test functions. Repo: github.com/AnkitX0/Interview_System
+• PhishingGuard. Chrome extension plus ML API that classifies a URL and explains why. Built with Anmol Kumar Mishra. Random Forest: 96.92% accuracy on the held-out split, 94.96% with repeated rows removed. Real-world accuracy is unmeasured. Repo: github.com/AnkitX0/PhishingExtensiom
+• HandGesture (team): sign language to text and speech, MediaPipe and PyTorch. Repo: github.com/RaghavXE/HandGesture
+• Agri-Trust (team): browser prototype of a farmer marketplace with simulated escrow and delivery proof.
+• Java desktop apps: school, library, vehicle logging and ticket booking systems.
+Arsenal: Skills
+Skills orbit as small satellites, grouped. Selecting one highlights the projects that use it. No percentage bars.
+• Languages: Python, Java, TypeScript, JavaScript, SQL, HTML, CSS
+• Backend and data: FastAPI, REST, SQLAlchemy, Alembic, PostgreSQL, SQLite
+• Frontend: React, Next.js, Vite, Tailwind CSS
+• ML and vision: scikit-learn, XGBoost, PyTorch, pandas, MediaPipe, OpenCV
+• Tools: Docker, pytest, Chrome extensions, CUPS/IPP
+Archive: Journey
+• AI/ML project contributor, Parul University, January to July 2025: face recognition attendance system (image preprocessing, encoding pipeline, MySQL).
+• Freelance frontend developer, June 2022 to June 2023: educational website for a chemistry teacher, built alone from requirements to deployment.
+• Top 100 in the AIML Industrial-Level Program; House Captain.
+• AWS Academy Graduate: Data Engineering (March 2026) and Cloud Foundations (February 2026). Certiport IT Specialist: JavaScript, HTML and CSS (2025).
+• 615 LeetCode problems (255 easy, 321 medium, 39 hard), contest rating 1,540, as of 26 December 2026.
+Frontier: Now (give this the most visual energy after the collision)
+A live construction site on the planet showing current work: HEDS moving toward production, the interview platform, the climb to 1,000 LeetCode problems, and this portfolio itself. Each item shows a status and last-updated date from content.ts.
+Beacon: Contact
+• Email: ankitsingh10a@gmail.com
+• GitHub: github.com/AnkitX0
+• LinkedIn: linkedin.com/in/ankit3k
+• LeetCode: ankit_3k
+• Resume download
+• One line for clients: “Need a website or a backend? Let’s talk.”
+Do not publish a phone number.
+6. Companions
+All original, realistic hardware, built from simple geometry with metal materials and small lights.
+• Glitch, a one-eyed probe drone and guide. Its lens follows the cursor, it spins when clicked, sleeps when the visitor is idle and points to unopened regions.
+• Two repair drones that weld the glowing seams, then fly to another random spot.
+• A tiny astronaut drifting on a tether who waves when hovered.
+They pick a random target, ease toward it, pause 1 to 3 seconds and repeat. They never cover text or block a click.
+Easter egg: opening all six regions reveals a distant wormhole with a thank-you message.
+Sound: off by default; a low ambient hum, an impact boom and soft clicks, loaded only when switched on.
+7. How to make it look real
+ LAYERS, back to front
+ [6] HTML text and panels
+ [5] post: bloom, grain, vignette
+ [4] drones, debris, dust
+ [3] worlds and Ruinworld + atmosphere shells
+ [2] spiral galaxies (particles)
+ [1] stars + nebula sky (baked once)
+• Planets: shader noise for terrain, a separate cloud shell, day and night blend with city lights, Fresnel atmosphere. A plain textured sphere is not acceptable.
+• Fracture: split each icosphere into about 60 irregular shards around random seed points (Voronoi), with thickness and a glowing interior. Use instancing for fine debris.
+• Galaxies: particles along logarithmic spiral arms, warm core, cool edges, dust lanes.
+• Sky: render nebula and far stars once into a cube map instead of every frame.
+• Assets: prefer code. Any texture or model must have a license that allows this use; list each in CREDITS.md.
+8. Technology
+Vite, React 19, TypeScript, three, @react-three/fiber 9, @react-three/drei, @react-three/postprocessing, GSAP ScrollTrigger, Lenis, Zustand. Use the WebGL renderer. Note that fiber 9.8 declares React below 19.4.
+ src/
+   content.ts        all words and links
+   scroll/           progress (0..1) and scene ranges
+   scene/sky/        stars, nebula, galaxies
+   scene/worlds/     planets, fracture, Ruinworld
+   scene/camera/     path and dives
+   scene/characters/ Glitch, drones, astronaut
+   ui/               cover, captions, panels, menu
+   fallback/         plain 2D portfolio
+Deploy to GitHub Pages at ankitx0.github.io/Portfolio/, so set the Vite base path to /Portfolio/.
+9. Quality bar
+• First view under 5 MB; lazy-load the rest. Images as WebP.
+• 60 fps on a typical laptop, at least 30 on a mid-range phone.
+• Three quality levels chosen automatically: fewer stars and shards, lower pixel ratio and no post effects on weak devices.
+• With reduced motion or no WebGL, show the complete plain portfolio.
+• All text is real HTML, readable by search engines and screen readers, with good contrast.
+• Page title, description, social preview image and favicon.
+• No console errors; a clean production build.
+10. Phases
+Phase	Build	Done when
+1	Plain portfolio with all content and the menu	Every link and the resume work on a phone
+2	Sky, stars, three galaxies	It looks deep and moves smoothly
+3	Two realistic worlds and the scroll timeline	Scrubbing both ways is exact
+4	Fracture, impact and forging	No popping or overlap glitches at any scroll point
+5	Ruinworld regions, dive, panels, deep links	Mouse, keyboard and touch all work
+6	Companions, sound, easter egg	Nothing blocks text or clicks
+7	Performance, fallback, accessibility, deploy	Section 9 passes, with measurements shown
+11. Final review prompt
+Review the finished site against docs/BRIEF section by section. Scroll the
+whole journey forwards and backwards with screenshots every 5 percent, at
+desktop and phone sizes. List everything that looks cheap, flat, slow,
+unreadable or different from the brief, ranked by impact. Check every fact
+and link against src/content.ts and the brief. Fix the list, then show me
+before and after screenshots and the measured load size and frame rate.
+References for inspiration only
+Study the ideas; do not copy code, art or text.
+• mentioned.media: magazine-issue opening
+• Solar system portfolio: a scroll tour with a reacting astronaut
+• WebGL tour portfolio: camera poses and reduced-motion handling
+• Stellar: Read the Light: scroll-driven stars and camera
+• Claude Code best practices: planning and verification

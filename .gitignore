@@ -1,0 +1,6 @@
+node_modules
+dist
+qa-results
+.env*
+*.local
+.DS_Store
