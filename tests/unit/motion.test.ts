@@ -14,13 +14,14 @@ import {
 import { makePose, orbitPose } from '../../src/scene/camera/path';
 import { pickTier } from '../../src/scene/quality';
 
+const shard = fracture(12, 6, 5).shards[3];
+
 const state = (p: number, portrait: number) => {
   const k = new Vector3();
   const e = new Vector3();
   worldPositions(p, portrait, k, e);
   const cam = orbitPose(p, portrait, makePose());
   const q = ruinQuaternion(p, new Quaternion());
-  const shard = fracture(12, 6, 5).shards[3];
   const b = burst(shard.centre, shard.rand, e.clone().sub(k).normalize(), k, R_KERNEL, p);
   return [...k, ...e, ...cam.position, cam.shiftX, cam.shiftY, ...q, ...b];
 };
@@ -38,11 +39,13 @@ describe('collision motion', () => {
 
   it.each([0, 1])('never jumps between neighbouring scroll positions (portrait %i)', (portrait) => {
     let prev = state(0, portrait);
+    let largest = 0;
     for (let i = 1; i <= 2000; i++) {
       const next = state(i / 2000, portrait);
-      next.forEach((v, j) => expect(Math.abs(v - prev[j])).toBeLessThan(0.12));
+      next.forEach((v, j) => (largest = Math.max(largest, Math.abs(v - prev[j]))));
       prev = next;
     }
+    expect(largest).toBeLessThan(0.12);
   });
 
   it('makes first contact as the impact scene begins', () => {
